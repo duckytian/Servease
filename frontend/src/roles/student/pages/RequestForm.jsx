@@ -1,4 +1,5 @@
 import { useState } from 'react'
+import { ChevronDown } from 'lucide-react'
 import {
   cardClass,
   eyebrowClass,
@@ -7,6 +8,7 @@ import {
   pageTitleClass,
   subTextClass,
 } from './classes.js'
+import { getAcademicYears, getCurrentAcademicYear } from '../../../utils/academicYears.js'
 
 const emptyValues = {
   academicYear: '',
@@ -29,14 +31,20 @@ function RequestForm({ service, profile, studentId, onSubmit, onCancel }) {
     event.preventDefault()
     const nextErrors = {}
 
-    if (!values.academicYear.trim()) nextErrors.academicYear = 'Academic Year is required.'
-    if (!values.semester.trim()) nextErrors.semester = 'Semester is required.'
+    if (!values.academicYear.trim()) nextErrors.academicYear = 'Please select an academic year.'
+    if (!values.semester.trim()) nextErrors.semester = 'Please select a semester.'
     if (!values.purpose.trim()) nextErrors.purpose = 'Purpose of Request is required.'
 
     setErrors(nextErrors)
     if (Object.keys(nextErrors).length > 0) return
 
     onSubmit({
+      studentId,
+      studentName: profile.name,
+      yearLevel: profile.yearLevel,
+      email: profile.email,
+      course: profile.course,
+      contactNo: profile.contactNo,
       academicYear: values.academicYear.trim(),
       semester: values.semester.trim(),
       purpose: values.purpose.trim(),
@@ -72,7 +80,7 @@ function RequestForm({ service, profile, studentId, onSubmit, onCancel }) {
             <label className="block" key={label}>
               <span className={fieldLabelClass}>{label}</span>
               <input
-                className={`${fieldControlClass} cursor-default bg-[#FBF9F5] text-[#8A7344]`}
+                className="input-readonly"
                 readOnly
                 value={value}
               />
@@ -88,13 +96,21 @@ function RequestForm({ service, profile, studentId, onSubmit, onCancel }) {
         <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
           <label className="block">
             <span className={fieldLabelClass}>Academic Year</span>
-            <input
-              className={fieldControlClass}
-              name="academicYear"
-              onChange={handleChange}
-              placeholder="e.g. 2023 - 2024"
-              value={values.academicYear}
-            />
+            <div className="relative">
+              <select
+                className={`${fieldControlClass} appearance-none pr-10 ${values.academicYear ? '' : 'text-[#8A7344]'}`}
+                name="academicYear"
+                aria-label="Academic Year"
+                onChange={handleChange}
+                value={values.academicYear}
+              >
+                <option value="" disabled>Select academic year</option>
+                {getAcademicYears().map((year) => (
+                  <option key={year} value={year}>{year}</option>
+                ))}
+              </select>
+              <ChevronDown className="pointer-events-none absolute right-3 top-1/2 size-4 -translate-y-1/2 text-[#8A7344]" />
+            </div>
             {errors.academicYear && (
               <span className="mt-1.5 block text-[12px] font-semibold text-[#8A7344]">{errors.academicYear}</span>
             )}
@@ -102,13 +118,21 @@ function RequestForm({ service, profile, studentId, onSubmit, onCancel }) {
 
           <label className="block">
             <span className={fieldLabelClass}>Semester</span>
-            <input
-              className={fieldControlClass}
-              name="semester"
-              onChange={handleChange}
-              placeholder="e.g. 1st Semester"
-              value={values.semester}
-            />
+            <div className="relative">
+              <select
+                className={`${fieldControlClass} appearance-none pr-10 ${values.semester ? '' : 'text-[#8A7344]'}`}
+                name="semester"
+                aria-label="Semester"
+                onChange={handleChange}
+                value={values.semester}
+              >
+                <option value="" disabled>Select semester</option>
+                <option value="1st Semester">1st Semester</option>
+                <option value="2nd Semester">2nd Semester</option>
+                <option value="Midyear">Midyear</option>
+              </select>
+              <ChevronDown className="pointer-events-none absolute right-3 top-1/2 size-4 -translate-y-1/2 text-[#8A7344]" />
+            </div>
             {errors.semester && (
               <span className="mt-1.5 block text-[12px] font-semibold text-[#8A7344]">{errors.semester}</span>
             )}
