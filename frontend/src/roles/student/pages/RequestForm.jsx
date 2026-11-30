@@ -1,5 +1,4 @@
 import { useState } from 'react'
-import { ChevronDown } from 'lucide-react'
 import {
   cardClass,
   eyebrowClass,
@@ -109,7 +108,9 @@ function RequestForm({ service, profile, studentId, onSubmit, onCancel }) {
                   <option key={year} value={year}>{year}</option>
                 ))}
               </select>
-              <ChevronDown className="pointer-events-none absolute right-3 top-1/2 size-4 -translate-y-1/2 text-[#8A7344]" />
+              <svg className="pointer-events-none absolute right-3 top-1/2 size-4 -translate-y-1/2 text-[#8A7344]" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                <path fillRule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clipRule="evenodd" />
+              </svg>
             </div>
             {errors.academicYear && (
               <span className="mt-1.5 block text-[12px] font-semibold text-[#8A7344]">{errors.academicYear}</span>
@@ -131,7 +132,9 @@ function RequestForm({ service, profile, studentId, onSubmit, onCancel }) {
                 <option value="2nd Semester">2nd Semester</option>
                 <option value="Midyear">Midyear</option>
               </select>
-              <ChevronDown className="pointer-events-none absolute right-3 top-1/2 size-4 -translate-y-1/2 text-[#8A7344]" />
+              <svg className="pointer-events-none absolute right-3 top-1/2 size-4 -translate-y-1/2 text-[#8A7344]" viewBox="0 0 20 20" fill="currentColor" aria-hidden="true">
+                <path fillRule="evenodd" d="M5.23 7.21a.75.75 0 011.06.02L10 11.168l3.71-3.938a.75.75 0 111.08 1.04l-4.25 4.5a.75.75 0 01-1.08 0l-4.25-4.5a.75.75 0 01.02-1.06z" clipRule="evenodd" />
+              </svg>
             </div>
             {errors.semester && (
               <span className="mt-1.5 block text-[12px] font-semibold text-[#8A7344]">{errors.semester}</span>
