@@ -37,7 +37,7 @@ export const departmentServices = {
 export const navigation = [
   { key: 'dashboard', label: 'Dashboard', Icon: DashboardIcon },
   { key: 'Registrar', label: 'Registrar', Icon: DocumentIcon },
-  { key: 'OSAS', label: 'Student Affairs (OSAS)', Icon: PeopleIcon },
+  { key: 'OSAS', label: 'OSAS', Icon: PeopleIcon },
   { key: 'IT Department', label: 'IT Department', Icon: MonitorIcon },
   { key: 'my-requests', label: 'My Requests', Icon: ListIcon },
 ]
