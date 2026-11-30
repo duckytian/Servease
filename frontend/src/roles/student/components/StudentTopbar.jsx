@@ -32,7 +32,7 @@ function StudentTopbar({ user, activeSection, showNotifications, onToggleNotific
         <div />
       )}
 
-      <div className="flex items-center gap-3 sm:gap-4">
+      <div className="ml-auto flex items-center gap-3 sm:gap-4">
         <div className="relative">
           <button
             className={`relative grid size-9 place-items-center rounded-lg border border-[#E7DFD0] bg-[#FBF9F5] text-[#073B23] transition-all hover:border-[#073B23] hover:bg-white ${

@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useMyRequests, submitRequest } from '../../../../data/requestsApi.js'
 import { useToast, ToastContainer } from '../../../../components/Toast.jsx'
 import StudentLayout from '../../components/StudentLayout.jsx'
@@ -14,7 +14,28 @@ const DEPT_SLUG = { Registrar: 'registrar', OSAS: 'osas', 'IT Department': 'it' 
 const DEPT_DISPLAY = { registrar: 'Registrar', osas: 'OSAS', it: 'IT Department' }
 
 function StudentDashboard({ user, onLogout }) {
-  const { requests: myRequests, reload: reloadRequests } = useMyRequests()
+  const { requests: myRequests, reload: reloadRequests } = useMyRequests(5000)
+  const previousStatusRef = useRef({})
+
+  useEffect(() => {
+    if (selectedRequest) {
+      const updated = myRequests.find((request) => request.ref === selectedRequest.ref)
+      if (updated) setSelectedRequest({ ...updated, department: DEPT_DISPLAY[updated.department] || updated.department })
+    }
+
+    const previousStatuses = previousStatusRef.current
+    myRequests.forEach((request) => {
+      if (previousStatuses[request.ref] && previousStatuses[request.ref] !== request.status) {
+        showToast(`Request ${request.ref} updated to ${request.status}.`, 'info')
+      }
+    })
+
+    const nextStatuses = {}
+    myRequests.forEach((request) => {
+      nextStatuses[request.ref] = request.status
+    })
+    previousStatusRef.current = nextStatuses
+  }, [myRequests])
   const [activeSection, setActiveSection] = useState('dashboard')
   const [view, setView] = useState('list')
   const [selectedService, setSelectedService] = useState(null)
