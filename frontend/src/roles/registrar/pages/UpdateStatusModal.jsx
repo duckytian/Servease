@@ -22,10 +22,9 @@ function UpdateStatusModal({ request, isOpen, onClose, onSave }) {
   const currentStatusKey = getStatusKey(request.status)
 
   const quickRemarkPresets = [
-    'Your document is ready for release. Please visit the Registrar Office window.',
+    'Your request has been received and is pending review by the Registrar Office.',
     'Your request is currently being processed by the records section.',
-    'Under verification with collegiate dean and registrar records.',
-    'Missing required clearance or credential documentation. Please visit in person.',
+    'Your document is ready for release. Please visit the Registrar Office window.',
   ]
 
   const handleSubmit = (e) => {
@@ -183,7 +182,7 @@ function UpdateStatusModal({ request, isOpen, onClose, onSave }) {
                     }}
                     className="rounded bg-[#F4F2ED] border border-[#E7DFD0] px-2 py-1 text-[10px] font-medium text-[#073B23] transition-colors hover:bg-[#F4F2ED]"
                   >
-                    Preset {idx + 1}
+                    {['Pending','Processing','Complete'][idx]}
                   </button>
                 ))}
               </div>

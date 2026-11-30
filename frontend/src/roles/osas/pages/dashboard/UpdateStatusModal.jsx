@@ -71,7 +71,7 @@ function UpdateStatusModal({ request, isOpen, onClose, onSave }) {
             {error && <p className="mt-1 text-[11px] font-semibold text-[#8a7344]" role="alert">{error}</p>}
             <div className="mt-2 flex flex-wrap gap-1.5">
               {presets.map((preset, index) => (
-                <button key={preset} type="button" onClick={() => { setRemarks(preset); setError('') }} className="rounded border border-[#e7dfd0] bg-[#f7f3eb] px-2 py-1 text-[10px] font-medium text-[#073b23] hover:bg-[#e4efe5]">Preset {index + 1}</button>
+                <button key={preset} type="button" onClick={() => { setRemarks(preset); setError('') }} className="rounded border border-[#e7dfd0] bg-[#f7f3eb] px-2 py-1 text-[10px] font-medium text-[#073b23] hover:bg-[#e4efe5]">{['Pending','Processing','Completed','Rejected'][index]}</button>
               ))}
             </div>
           </div>

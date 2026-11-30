@@ -28,7 +28,7 @@ function RequestDetails({request, onBack, onOpenUpdateModal}) {
             className="group mb-2 inline-flex items-center gap-1.5 text-[12px] font-bold text-[#77786F] transition-colors hover:text-[#073B23]"
           >
             <ArrowBackIcon className="size-4 transition-transform group-hover:-translate-x-1" />
-            <span>&larr; Back to All Requests</span>
+            <span>Back to All Requests</span>
           </button>
           <div className="flex flex-wrap items-center gap-3">
             <h2 className="font-display text-[22px] font-extrabold tracking-tight text-[#073B23] sm:text-[26px]">

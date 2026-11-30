@@ -11,11 +11,6 @@ function UpdateStatusModal({ request, isOpen, onClose, onSave }) {
 
   if (!isOpen || !request) return null
   const statusKey = getStatusKey(request.status)
-  const presets = [
-    'Request accepted. A technician has been assigned and diagnostics are underway.',
-    'Issue is currently being processed. Further updates will appear in the request timeline.',
-    'The issue has been resolved successfully. Please verify and contact IT if the problem recurs.',
-  ]
 
   const handleSubmit = (event) => {
     event.preventDefault()
@@ -63,11 +58,6 @@ function UpdateStatusModal({ request, isOpen, onClose, onSave }) {
             </div>
             <textarea id="it-remarks" rows={4} maxLength={500} value={remarks} onChange={(event) => { setRemarks(event.target.value); setError('') }} placeholder="Enter diagnostic notes or resolution details..." className="w-full rounded-lg border border-[#e7dfd0] p-3 text-[13px] outline-none focus:border-[#073b23]" />
             {error && <p className="mt-1 text-[11px] font-semibold text-[#8a7344]">{error}</p>}
-            <div className="mt-2 flex flex-wrap gap-1.5">
-              {presets.map((preset, index) => (
-                <button key={preset} type="button" onClick={() => { setRemarks(preset); setError('') }} className="rounded border border-[#e7dfd0] bg-[#f7f3eb] px-2 py-1 text-[10px] font-medium text-[#073b23]">Preset {index + 1}</button>
-              ))}
-            </div>
           </div>
           <div className="flex justify-end gap-3 border-t border-[#e7dfd0] pt-3">
             <button type="button" onClick={onClose} className="rounded-lg border border-[#e7dfd0] px-4 py-2 text-[13px] font-semibold text-[#6e7368]">Cancel</button>
