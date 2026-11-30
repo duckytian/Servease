@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import { updateOsasStatus, useOsasRequests } from '../../../../data/osasApi.js'
+import { useToast, ToastContainer } from '../../../../components/Toast.jsx'
 import OSASLayout from '../../components/OSASLayout.jsx'
 import DashboardOverview from './DashboardOverview.jsx'
 import RequestDetails from './RequestDetails.jsx'
@@ -12,21 +13,15 @@ function OSASDashboard({ user, onLogout }) {
   const [selectedRequest, setSelectedRequest] = useState(null)
   const [updatingRequest, setUpdatingRequest] = useState(null)
   const [isUpdateModalOpen, setIsUpdateModalOpen] = useState(false)
-  const [toastMessage, setToastMessage] = useState(null)
+  const { toasts, showToast, dismissToast } = useToast()
   const requests = useMemo(
     () => allRequests.filter((request) => request.department?.toLowerCase() === 'osas'),
     [allRequests],
   )
 
   useEffect(() => {
-    if (loadError) setToastMessage(loadError)
+    if (loadError) showToast(loadError, 'error')
   }, [loadError])
-
-  useEffect(() => {
-    if (!toastMessage) return
-    const timer = setTimeout(() => setToastMessage(null), 4000)
-    return () => clearTimeout(timer)
-  }, [toastMessage])
 
   useEffect(() => {
     const handleKeyDown = (event) => {
@@ -58,9 +53,9 @@ function OSASDashboard({ user, onLogout }) {
       if (selectedRequest?.ref === ref) setSelectedRequest(updated)
       setIsUpdateModalOpen(false)
       setUpdatingRequest(null)
-      setToastMessage(`OSAS request ${ref} updated to "${newStatus}".`)
+      showToast(`Request ${ref} updated to ${newStatus}.`, 'success')
     } catch (err) {
-      setToastMessage(`Not saved: ${err.message}`)
+      showToast(`Failed to update request: ${err.message}`, 'error')
     }
   }
 
@@ -91,13 +86,7 @@ function OSASDashboard({ user, onLogout }) {
               onSave={handleSaveStatusUpdate}
             />
           )}
-          {toastMessage && (
-            <div className="fixed bottom-6 right-6 z-50 flex items-center gap-3 rounded-xl border border-[#bbf7d0] bg-[#073b23] px-4 py-3 text-[13px] font-semibold text-white shadow-xl">
-              <span className="grid size-6 place-items-center rounded-full bg-[#16a34a]">✓</span>
-              <span>{toastMessage}</span>
-              <button type="button" onClick={() => setToastMessage(null)} className="ml-2 text-white/70 hover:text-white" aria-label="Dismiss notification">&times;</button>
-            </div>
-          )}
+          <ToastContainer toasts={toasts} onClose={dismissToast} />
         </>
       }
     >
@@ -123,7 +112,7 @@ function OSASDashboard({ user, onLogout }) {
           requests={requests}
           activeFilterStatus={activeFilterStatus}
           onOpenRequest={setSelectedRequest}
-          onShowToast={setToastMessage}
+          onShowToast={showToast}
         />
       )}
     </OSASLayout>

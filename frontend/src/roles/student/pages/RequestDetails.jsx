@@ -18,6 +18,20 @@ function RequestDetails({ request, onBack }) {
     Rejected: 0,
   }[request.status] ?? 0
 
+  const department = request.department || ''
+  const remarksTitle =
+    department === 'osas' || department === 'OSAS' || department === 'Student Affairs (OSAS)'
+      ? 'OSAS Remarks'
+      : department === 'it' || department === 'IT Department' || department === 'IT'
+        ? 'IT Department Remarks'
+        : 'Registrar Remarks'
+  const remarksStaff =
+    remarksTitle === 'OSAS Remarks'
+      ? 'OSAS'
+      : remarksTitle === 'IT Department Remarks'
+        ? 'IT Department'
+        : 'Registrar'
+
   return (
     <div className="space-y-5">
       <button
@@ -104,15 +118,15 @@ function RequestDetails({ request, onBack }) {
         </section>
       </div>
 
-      <section className="rounded-xl border border-[#CDE5D2] bg-[#EDF5EE] p-5 shadow-xs" aria-labelledby="registrar-remarks-title">
+      <section className="rounded-xl border border-[#CDE5D2] bg-[#EDF5EE] p-5 shadow-xs" aria-labelledby="department-remarks-title">
         <div className="flex items-start gap-3">
           <span className="grid size-9 shrink-0 place-items-center rounded-lg bg-[#073B23] text-[#8A7344] [&>svg]:size-4">
             <ChatIcon />
           </span>
           <div className="min-w-0 flex-1">
             <div className="flex flex-wrap items-center gap-2">
-              <h3 id="registrar-remarks-title" className="font-display text-[15px] font-extrabold tracking-tight text-[#073B23]">
-                Registrar Remarks
+              <h3 id="department-remarks-title" className="font-display text-[15px] font-extrabold tracking-tight text-[#073B23]">
+                {remarksTitle}
               </h3>
               {request.remarksTimestamp && (
                 <span className="text-[11px] font-semibold text-[#8A7344]">{request.remarksTimestamp}</span>
@@ -122,7 +136,7 @@ function RequestDetails({ request, onBack }) {
               {request.remarks || 'No remarks provided yet.'}
             </p>
             <p className="mt-2 text-[12px] text-[#8A7344]">
-              This section is read-only. Only authorized Registrar staff can add or edit remarks.
+              This section is read-only. Only authorized {remarksStaff} staff can add or edit remarks.
             </p>
           </div>
         </div>

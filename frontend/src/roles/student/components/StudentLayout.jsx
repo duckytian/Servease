@@ -12,6 +12,7 @@ function StudentLayout({
   onCloseNotifications,
   heading,
   description,
+  eyebrow,
   requests,
   children,
   overlays,
@@ -28,6 +29,7 @@ function StudentLayout({
       <div className="min-h-screen pl-[70px] transition-all duration-300 min-[901px]:pl-[230px]">
         <StudentTopbar
           user={user}
+          activeSection={activeSection}
           showNotifications={showNotifications}
           onToggleNotifications={onToggleNotifications}
           onCloseNotifications={onCloseNotifications}
@@ -35,7 +37,7 @@ function StudentLayout({
         />
 
         <main className="mx-auto w-full max-w-[1600px] p-3 sm:p-4 lg:p-5">
-          {activeSection !== 'dashboard' && <PageHeader heading={heading} description={description} />}
+          {activeSection !== 'dashboard' && <PageHeader heading={heading} description={description} eyebrow={eyebrow} />}
           {children}
         </main>
       </div>

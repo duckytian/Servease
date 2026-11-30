@@ -85,10 +85,10 @@ function RequestDetails({ request, onBack, onOpenUpdateModal }) {
           <div className="grid size-9 shrink-0 place-items-center rounded-lg bg-[#073b23] text-[#d8c39a]"><ChatIcon className="size-4" /></div>
           <div className="flex-1">
             <div className="flex items-center justify-between">
-              <h4 className="font-extrabold text-[#073b23]">IT Remarks</h4>
+              <h4 className="font-extrabold text-[#073b23]">IT Department Remarks</h4>
               {request.remarksTimestamp && <span className="text-[11px] text-[#6e7368]">{request.remarksTimestamp}</span>}
             </div>
-            <p className="mt-1.5 text-[13px] text-[#1f2d24]">{request.remarks || 'No IT remarks recorded yet.'}</p>
+            <p className="mt-1.5 text-[13px] text-[#1f2d24]">{request.remarks || 'No remarks provided yet.'}</p>
           </div>
           <button type="button" onClick={() => onOpenUpdateModal(request)} className="text-[12px] font-bold text-[#073b23] hover:underline">Edit Remarks</button>
         </div>

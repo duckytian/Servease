@@ -4,14 +4,10 @@ import { ArrowRightIcon, DocumentIcon } from '../icons.jsx'
 function DepartmentServices({ department, services, onSelectService, onViewRequests }) {
   return (
     <div className="space-y-4">
-      <section className={cardClass} aria-labelledby="department-services-title">
+      <section className={cardClass} aria-labelledby="available-services-title">
         <div className="flex flex-col gap-3 border-b border-[#E7DFD0] pb-4 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <p className={eyebrowClass}>Available Services</p>
-            <h2 id="department-services-title" className={`${headingClass} text-[20px]`}>
-              {department} Services
-            </h2>
-            <p className={subTextClass}>Select a service below to start your request.</p>
           </div>
           <span className="rounded-full border border-[#E7DFD0] bg-[#FBF9F5] px-3 py-1 text-[11px] font-bold text-[#073B23]">
             {services.length} services

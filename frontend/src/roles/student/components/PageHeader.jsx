@@ -4,13 +4,15 @@ const today = new Date().toLocaleDateString('en-US', {
   day: 'numeric',
 })
 
-function PageHeader({ heading, description }) {
+function PageHeader({ heading, description, eyebrow = 'Student Dashboard' }) {
   return (
     <div className="mb-4 flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
       <div>
-        <p className="mb-1.5 text-[10px] font-extrabold uppercase tracking-wider text-[#8A7344]">
-          Student Dashboard
-        </p>
+        {eyebrow ? (
+          <p className="mb-1.5 text-[10px] font-extrabold uppercase tracking-wider text-[#8A7344]">
+            {eyebrow}
+          </p>
+        ) : null}
         <h1 className="font-display text-[22px] font-extrabold tracking-tight text-[#073B23] sm:text-[24px]">
           {heading}
         </h1>

@@ -132,11 +132,19 @@ function DashboardOverview({ requests, onNavigate = () => {} }) {
         </div>
 
         <div className="mt-4 overflow-x-auto">
-          <table className="w-full min-w-[700px] border-collapse text-left text-[12px]">
+          <table className="w-full min-w-[880px] table-fixed border-collapse text-left text-[12px] align-middle">
+            <colgroup>
+              <col className="w-[120px]" />
+              <col className="w-[140px]" />
+              <col className="w-[220px]" />
+              <col className="w-[130px]" />
+              <col className="w-[140px]" />
+              <col className="w-auto" />
+            </colgroup>
             <thead>
               <tr className="border-b border-[#E7DFD0] bg-[#FBF9F5] text-[11px] font-bold uppercase tracking-wider text-[#8A7344]">
                 {['Ref No.', 'Department', 'Type of Request', 'Date Submitted', 'Current Status', 'Staff Remarks'].map((column) => (
-                  <th className="py-3 px-3.5" key={column} scope="col">
+                  <th className="py-3 px-4 whitespace-nowrap" key={column} scope="col">
                     {column}
                   </th>
                 ))}
@@ -146,23 +154,25 @@ function DashboardOverview({ requests, onNavigate = () => {} }) {
               {trackedRequests.length === 0 ? (
                 <tr>
                   <td className="py-12 text-center text-[12px] text-[#8A7344]" colSpan={6}>
-                    You have not submitted any requests yet.
+                    No requests yet. Your submitted requests will appear here.
                   </td>
                 </tr>
               ) : (
                 trackedRequests.map((request) => (
                   <tr className="transition-colors duration-150 hover:bg-[#FBF9F5]" key={request.ref}>
-                    <td className="py-3 px-3.5 font-bold text-[#073B23]">{request.ref}</td>
-                    <td className="py-3 px-3.5 font-semibold text-[#073B23]">{request.department}</td>
-                    <td className="py-3 px-3.5 text-[#073B23]">{request.shortType || request.type}</td>
-                    <td className="py-3 px-3.5 text-[#8A7344]">{request.date}</td>
-                    <td className="py-3 px-3.5">
+                    <td className="py-3 px-4 font-bold text-[#073B23] whitespace-nowrap">{request.ref}</td>
+                    <td className="py-3 px-4 font-semibold text-[#073B23] whitespace-nowrap">{request.department}</td>
+                    <td className="py-3 px-4 text-[#073B23]">{request.shortType || request.type}</td>
+                    <td className="py-3 px-4 text-[#8A7344] whitespace-nowrap">{request.date}</td>
+                    <td className="py-3 px-4 text-center whitespace-nowrap">
                       <span className={`inline-block rounded-full px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wide ${statusBadgeClasses[statusClass(request.status)]}`}>
                         {request.status}
                       </span>
                     </td>
-                    <td className="py-3 px-3.5 text-[#8A7344]">
-                      {request.remarks || <span aria-label="No remarks">—</span>}
+                    <td className="py-3 px-4 text-[#8A7344]">
+                      <span className="block truncate" title={request.remarks || ''}>
+                        {request.remarks || '—'}
+                      </span>
                     </td>
                   </tr>
                 ))
