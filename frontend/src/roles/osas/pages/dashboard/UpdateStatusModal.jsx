@@ -12,10 +12,10 @@ function UpdateStatusModal({ request, isOpen, onClose, onSave }) {
   if (!isOpen || !request) return null
   const statusKey = getStatusKey(request.status)
   const presets = [
-    'Your request has been received and is being reviewed by the OSAS team.',
-    'Your request is under processing. We will update you when the next step is ready.',
-    'Your request has been approved. Please follow the instructions provided by OSAS.',
-    'We are unable to proceed with this request. Please review the remarks and contact OSAS if you need assistance.',
+    { label: 'Pending', text: 'Your request has been received and is being reviewed by the OSAS team.' },
+    { label: 'Processing', text: 'Your request is under processing. We will update you when the next step is ready.' },
+    { label: 'Complete', text: 'Your request has been approved. Please follow the instructions provided by OSAS.' },
+    { label: 'Removed', text: 'We are unable to proceed with this request. Please review the remarks and contact OSAS if you need assistance.' },
   ]
 
   const handleSubmit = (event) => {
@@ -67,11 +67,12 @@ function UpdateStatusModal({ request, isOpen, onClose, onSave }) {
               <label htmlFor="osas-remarks" className="text-[12px] font-bold">OSAS Remarks *</label>
               <span className="text-[11px] text-[#7a7a6d]">{remarks.length}/500</span>
             </div>
-            <textarea id="osas-remarks" rows={4} maxLength={500} value={remarks} onChange={(event) => { setRemarks(event.target.value); setError('') }} placeholder="Add review notes, next steps, or pickup/appointment instructions..." className="w-full rounded-lg border border-[#e7dfd0] p-3 text-[13px] outline-none focus:border-[#073b23]" />
+            <textarea id="osas-remarks" rows={4} maxLength={500} value={remarks} onChange={(event) => { setRemarks(event.target.value); setError('') }} className="w-full rounded-lg border border-[#e7dfd0] p-3 text-[13px] outline-none focus:border-[#073b23]" />
             {error && <p className="mt-1 text-[11px] font-semibold text-[#8a7344]" role="alert">{error}</p>}
-            <div className="mt-2 flex flex-wrap gap-1.5">
-              {presets.map((preset, index) => (
-                <button key={preset} type="button" onClick={() => { setRemarks(preset); setError('') }} className="rounded border border-[#e7dfd0] bg-[#f7f3eb] px-2 py-1 text-[10px] font-medium text-[#073b23] hover:bg-[#e4efe5]">{['Pending','Processing','Completed','Rejected'][index]}</button>
+            <p className="mb-1 mt-2 text-[11px] font-semibold text-[#073b23]">Quick template</p>
+            <div className="flex flex-wrap gap-1.5">
+              {presets.map(({ label, text }) => (
+                <button key={label} type="button" onClick={() => { setRemarks(text); setError('') }} className="rounded border border-[#e7dfd0] bg-[#f7f3eb] px-2 py-1 text-[10px] font-medium text-[#073b23] hover:bg-[#e4efe5]">{label}</button>
               ))}
             </div>
           </div>

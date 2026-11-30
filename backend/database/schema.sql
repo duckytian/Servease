@@ -46,15 +46,11 @@ CREATE TABLE requests (
   assigned_staff VARCHAR(120),                 
   remarks TEXT,                             
   remarks_at TIMESTAMP NULL,
-  parent_request_id INT NULL,
-  handoff_note TEXT,
   created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,
   updated_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP ON UPDATE CURRENT_TIMESTAMP,
   FOREIGN KEY (student_id) REFERENCES users(id),
   FOREIGN KEY (service_id) REFERENCES services(id),
-  FOREIGN KEY (parent_request_id) REFERENCES requests(id) ON DELETE SET NULL,
-  INDEX idx_dept_status (department, status),
-  INDEX idx_parent (parent_request_id)
+  INDEX idx_dept_status (department, status)
 );
 
 CREATE TABLE request_status_history (
@@ -72,11 +68,10 @@ CREATE TABLE request_status_history (
 -- Spec-aligned service catalog (SERVEASE overview).
 INSERT INTO services (department, name, code, description) VALUES
  ('osas','Report Lost Student ID','LOST ID','Report a lost student ID and start the replacement process.'),
- ('osas','Request for Student ID Replacement','STUDENT ID','Request a replacement for a lost or damaged student ID.'),
+ ('osas','Student ID Replacement','STUDENT ID','Request a replacement for a lost or damaged student ID.'),
  ('registrar','Certificate of Enrollment (COE)','COE','Official proof of enrollment for the current academic term.'),
  ('registrar','Certificate of Grades (COG)','COG','Certified copy of your grades for scholarships and requirements.'),
- ('registrar','Certificate of Registration (COR)','COR','Registration record for the academic year and semester.'),
  ('registrar','Transcript of Records (TOR)','TOR','Complete academic record for transfer, employment, or further study.'),
  ('registrar','Good Moral Certificate','GOOD MORAL','Certification of good character and student conduct.'),
- ('it','Student Portal Inquiries','PORTAL','Assistance with student portal access and account issues.'),
- ('it','Lab Workstation Request','LAB','Request access or resources for the computer lab.');
+ ('it','Student Portal Assistance','PORTAL','Assistance with student portal access and account issues.'),
+ ('it','Computer Lab Request','LAB','Request access or resources for the computer lab.');
