@@ -106,6 +106,7 @@ function StudentDashboard({ user, onLogout }) {
   }
 
   const handleOpenRequest = (request) => {
+    setActiveSection('my-requests')
     setSelectedRequest(request)
     setView('details')
     setShowNotifications(false)
@@ -138,6 +139,7 @@ function StudentDashboard({ user, onLogout }) {
       showNotifications={showNotifications}
       onToggleNotifications={() => setShowNotifications((current) => !current)}
       onCloseNotifications={() => setShowNotifications(false)}
+      onOpenRequest={handleOpenRequest}
       heading={heading}
       description={description}
       eyebrow={department || activeSection === 'my-requests' ? null : 'Student Dashboard'}

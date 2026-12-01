@@ -2,12 +2,13 @@ import { statusDotClasses } from '../pages/classes.js'
 import { statusClass, studentProfile } from '../pages/data.js'
 import { BellIcon } from '../pages/icons.jsx'
 
-function StudentTopbar({ user, activeSection, showNotifications, onToggleNotifications, onCloseNotifications, requests = [] }) {
+function StudentTopbar({ user, activeSection, showNotifications, onToggleNotifications, onCloseNotifications, requests = [], onOpenRequest }) {
   const notifications = requests.slice(0, 5).map((request) => ({
     title: `${request.status} request`,
     message: `${request.ref} · ${request.shortType || request.type}`,
     time: request.date,
     status: request.status,
+    request,
   }))
   const initials = studentProfile.name
     .split(' ')
@@ -79,7 +80,14 @@ function StudentTopbar({ user, activeSection, showNotifications, onToggleNotific
                   <li className="py-7 text-center text-[12px] text-[#8A7344]">No request updates yet.</li>
                 ) : (
                   notifications.map((item) => (
-                    <li className="flex items-start gap-2.5 py-3" key={item.message}>
+                    <li
+                      className="flex cursor-pointer items-start gap-2.5 py-3 transition-colors hover:bg-[#FBF9F5]"
+                      key={item.message}
+                      onClick={() => {
+                        if (onOpenRequest) onOpenRequest(item.request)
+                        onCloseNotifications()
+                      }}
+                    >
                       <span className={`mt-[5px] size-[7px] shrink-0 rounded-full ${statusDotClasses[statusClass(item.status)]}`} />
                       <div className="min-w-0 flex-1">
                         <strong className="block text-[12px] font-bold text-[#073B23]">{item.title}</strong>

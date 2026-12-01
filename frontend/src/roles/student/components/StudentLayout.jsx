@@ -10,6 +10,7 @@ function StudentLayout({
   showNotifications,
   onToggleNotifications,
   onCloseNotifications,
+  onOpenRequest,
   heading,
   description,
   eyebrow,
@@ -33,6 +34,7 @@ function StudentLayout({
           showNotifications={showNotifications}
           onToggleNotifications={onToggleNotifications}
           onCloseNotifications={onCloseNotifications}
+          onOpenRequest={onOpenRequest}
           requests={requests}
         />
 
