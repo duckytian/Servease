@@ -23,6 +23,7 @@ function shape(r, history = []) {
     academicYear: r.academic_year, semester: r.semester, purpose: r.purpose,
     additionalRemarks: r.additional_remarks,
     assignedStaff: r.assigned_staff || '',
+    technician: r.assigned_staff || '',
     remarks: r.remarks || '', remarksTimestamp: fmtTime(r.remarks_at),
     date: fmtDate(r.created_at), createdAt: r.created_at,
     statusHistory: history,
