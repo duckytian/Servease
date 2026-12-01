@@ -11,6 +11,11 @@ function UpdateStatusModal({ request, isOpen, onClose, onSave }) {
 
   if (!isOpen || !request) return null
   const statusKey = getStatusKey(request.status)
+  const presets = [
+    { label: 'Pending', text: 'Request accepted. A technician has been assigned and diagnostics are underway.' },
+    { label: 'Processing', text: 'Issue is currently being processed. Further updates will appear in the request timeline.' },
+    { label: 'Complete', text: 'The issue has been resolved successfully. Please verify and contact IT if the problem recurs.' },
+  ]
 
   const handleSubmit = (event) => {
     event.preventDefault()
@@ -56,8 +61,14 @@ function UpdateStatusModal({ request, isOpen, onClose, onSave }) {
               <label htmlFor="it-remarks" className="text-[12px] font-bold">IT Remarks *</label>
               <span className="text-[11px] text-[#7a7a6d]">{remarks.length}/500</span>
             </div>
-            <textarea id="it-remarks" rows={4} maxLength={500} value={remarks} onChange={(event) => { setRemarks(event.target.value); setError('') }} placeholder="Enter diagnostic notes or resolution details..." className="w-full rounded-lg border border-[#e7dfd0] p-3 text-[13px] outline-none focus:border-[#073b23]" />
+            <textarea id="it-remarks" rows={4} maxLength={500} value={remarks} onChange={(event) => { setRemarks(event.target.value); setError('') }} className="w-full rounded-lg border border-[#e7dfd0] p-3 text-[13px] outline-none focus:border-[#073b23]" />
             {error && <p className="mt-1 text-[11px] font-semibold text-[#8a7344]">{error}</p>}
+            <p className="mb-1 mt-2 text-[11px] font-semibold text-[#073b23]">Quick template</p>
+            <div className="flex flex-wrap gap-1.5">
+              {presets.map(({ label, text }) => (
+                <button key={label} type="button" onClick={() => { setRemarks(text); setError('') }} className="rounded border border-[#e7dfd0] bg-[#f7f3eb] px-2 py-1 text-[10px] font-medium text-[#073b23]">{label}</button>
+              ))}
+            </div>
           </div>
           <div className="flex justify-end gap-3 border-t border-[#e7dfd0] pt-3">
             <button type="button" onClick={onClose} className="rounded-lg border border-[#e7dfd0] px-4 py-2 text-[13px] font-semibold text-[#6e7368]">Cancel</button>

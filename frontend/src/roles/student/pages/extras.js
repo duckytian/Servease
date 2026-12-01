@@ -9,4 +9,5 @@ export const extraOsasServices = [
 export const extraItServices = [
   { code: 'ACCOUNT', name: 'Portal Account Reset', description: 'Reset your ServEase portal password or recover access.' },
   { code: 'WIFI', name: 'Campus Wi-Fi Access', description: 'Request access credentials for the campus network.' },
+  { code: 'WORKSTATION', name: 'Lab Workstation Request', description: 'Reserve a workstation for a lab session or project.' },
 ]
