@@ -15,7 +15,7 @@ function UpdateStatusModal({ request, isOpen, onClose, onSave }) {
     { label: 'Pending', text: 'Your request has been received and is being reviewed by the OSAS team.' },
     { label: 'Processing', text: 'Your request is under processing. We will update you when the next step is ready.' },
     { label: 'Complete', text: 'Your request has been approved. Please follow the instructions provided by OSAS.' },
-    { label: 'Removed', text: 'We are unable to proceed with this request. Please review the remarks and contact OSAS if you need assistance.' },
+    { label: 'Rejected', text: 'We are unable to proceed with this request. Please review the remarks and contact OSAS if you need assistance.' },
   ]
 
   const handleSubmit = (event) => {
