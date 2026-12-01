@@ -34,12 +34,15 @@ router.get('/:ref', async (req, res) => {
 router.post('/', async (req, res) => {
   const conn = await db.getConnection()
   try {
-    const { department = 'osas', serviceId, type, academicYear, semester, purpose, additionalRemarks } = req.body
+    const { department = 'osas', serviceId, type, code, serviceCode, academicYear, semester, purpose, additionalRemarks } = req.body
     if (!DEPARTMENTS.includes(department)) return res.status(400).json({ message: 'Invalid department' })
     if (!purpose || !purpose.trim()) return res.status(400).json({ message: 'Purpose is required' })
+    const svcCode = code || serviceCode
     const [svc] = serviceId
       ? await conn.query('SELECT * FROM services WHERE id = ? AND department = ?', [serviceId, department])
-      : await conn.query('SELECT * FROM services WHERE name = ? AND department = ?', [type, department])
+      : await conn.query(
+          'SELECT * FROM services WHERE department = ? AND (code = ? OR name = ?)',
+          [department, svcCode, type])
     if (!svc[0]) return res.status(400).json({ message: 'Invalid service' })
 
     await conn.beginTransaction()

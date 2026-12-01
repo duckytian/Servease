@@ -2,7 +2,7 @@ import { statusDotClasses } from '../pages/classes.js'
 import { statusClass, studentProfile } from '../pages/data.js'
 import { BellIcon } from '../pages/icons.jsx'
 
-function StudentTopbar({ user, showNotifications, onToggleNotifications, onCloseNotifications, requests = [] }) {
+function StudentTopbar({ user, activeSection, showNotifications, onToggleNotifications, onCloseNotifications, requests = [] }) {
   const notifications = requests.slice(0, 5).map((request) => ({
     title: `${request.status} request`,
     message: `${request.ref} · ${request.shortType || request.type}`,
@@ -19,16 +19,20 @@ function StudentTopbar({ user, showNotifications, onToggleNotifications, onClose
 
   return (
     <header className="sticky top-0 z-20 flex h-[72px] items-center justify-between border-b border-[#E7DFD0] bg-white/95 px-6 backdrop-blur-md max-[760px]:px-4">
-      <div className="flex flex-col">
-        <h1 className="font-display text-[19px] font-extrabold tracking-tight text-[#073B23] leading-tight sm:text-[21px]">
-          Welcome, {user?.name ?? studentProfile.name}!
-        </h1>
-        <p className="text-[12px] font-medium text-[#8A7344]">
-          Student ID: {studentId} &bull; {user?.course ?? studentProfile.course} &bull; {user?.yearLevel ?? studentProfile.yearLevel}
-        </p>
-      </div>
+      {activeSection === 'dashboard' ? (
+        <div className="flex flex-col">
+          <h1 className="font-display text-[19px] font-extrabold tracking-tight text-[#073B23] leading-tight sm:text-[21px]">
+            Welcome, {user?.name ?? studentProfile.name}!
+          </h1>
+          <p className="text-[12px] font-medium text-[#8A7344]">
+            Student ID: {studentId} &bull; {user?.course ?? studentProfile.course} &bull; {user?.yearLevel ?? studentProfile.yearLevel}
+          </p>
+        </div>
+      ) : (
+        <div />
+      )}
 
-      <div className="flex items-center gap-3 sm:gap-4">
+      <div className="ml-auto flex items-center gap-3 sm:gap-4">
         <div className="relative">
           <button
             className={`relative grid size-9 place-items-center rounded-lg border border-[#E7DFD0] bg-[#FBF9F5] text-[#073B23] transition-all hover:border-[#073B23] hover:bg-white ${

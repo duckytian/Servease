@@ -244,7 +244,7 @@ function RequestDetails({request, onBack, onOpenUpdateModal}) {
                 )}
               </div>
               <p className="mt-1.5 text-[13px] leading-relaxed text-[#073B23]">
-                {request.remarks || 'No remarks recorded yet.'}
+                {request.remarks || 'No remarks provided yet.'}
               </p>
             </div>
           </div>

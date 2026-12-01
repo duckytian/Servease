@@ -5,3 +5,27 @@
   --font-display: 'Poppins', 'Inter', ui-sans-serif, system-ui, sans-serif;
   --default-font-family: var(--font-sans);
 }
+
+.input-readonly {
+  width: 100%;
+  border-radius: 0.5rem;
+  border: 1px solid #D6D6D6;
+  background-color: #EDEDED;
+  color: #6B6B6B;
+  padding: 0.625rem 0.875rem;
+  font-size: 0.8125rem;
+  line-height: 1.25rem;
+  cursor: not-allowed;
+  outline: none;
+  box-shadow: none;
+}
+
+.input-readonly:focus,
+.input-readonly:hover,
+.input-readonly:focus-visible {
+  outline: none;
+  box-shadow: none;
+  border-color: #D6D6D6;
+  background-color: #EDEDED;
+  color: #6B6B6B;
+}

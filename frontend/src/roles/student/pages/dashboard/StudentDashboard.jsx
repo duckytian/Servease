@@ -1,5 +1,6 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState } from 'react'
 import { useMyRequests, submitRequest } from '../../../../data/requestsApi.js'
+import { useToast, ToastContainer } from '../../../../components/Toast.jsx'
 import StudentLayout from '../../components/StudentLayout.jsx'
 import Confirmation from '../Confirmation.jsx'
 import MyRequests from '../MyRequests.jsx'
@@ -13,13 +14,35 @@ const DEPT_SLUG = { Registrar: 'registrar', OSAS: 'osas', 'IT Department': 'it' 
 const DEPT_DISPLAY = { registrar: 'Registrar', osas: 'OSAS', it: 'IT Department' }
 
 function StudentDashboard({ user, onLogout }) {
-  const { requests: myRequests, reload: reloadRequests } = useMyRequests()
+  const { requests: myRequests, reload: reloadRequests } = useMyRequests(5000)
+  const previousStatusRef = useRef({})
+
+  useEffect(() => {
+    if (selectedRequest) {
+      const updated = myRequests.find((request) => request.ref === selectedRequest.ref)
+      if (updated) setSelectedRequest({ ...updated, department: DEPT_DISPLAY[updated.department] || updated.department })
+    }
+
+    const previousStatuses = previousStatusRef.current
+    myRequests.forEach((request) => {
+      if (previousStatuses[request.ref] && previousStatuses[request.ref] !== request.status) {
+        showToast(`Request ${request.ref} updated to ${request.status}.`, 'info')
+      }
+    })
+
+    const nextStatuses = {}
+    myRequests.forEach((request) => {
+      nextStatuses[request.ref] = request.status
+    })
+    previousStatusRef.current = nextStatuses
+  }, [myRequests])
   const [activeSection, setActiveSection] = useState('dashboard')
   const [view, setView] = useState('list')
   const [selectedService, setSelectedService] = useState(null)
   const [submittedRequest, setSubmittedRequest] = useState(null)
   const [selectedRequest, setSelectedRequest] = useState(null)
   const [showNotifications, setShowNotifications] = useState(false)
+  const { toasts, showToast, dismissToast } = useToast()
 
 
   const studentId = user?.userId ?? studentProfile.id
@@ -65,6 +88,7 @@ function StudentDashboard({ user, onLogout }) {
       const submitted = await submitRequest(departmentSlug, {
         serviceId: null,
         type: selectedService.name,
+         code: selectedService.code,
         academicYear: values.academicYear,
         semester: values.semester,
         purpose: values.purpose,
@@ -72,11 +96,12 @@ function StudentDashboard({ user, onLogout }) {
         // student identity comes from the JWT on the backend
       })
       // attach display fields the backend already returns
+      showToast('Request successfully submitted.', 'success')
       setSubmittedRequest(submitted)
       setView('confirmation')
       await reloadRequests()
     } catch (err) {
-      alert(err.message)
+      showToast(err.message || 'Failed to submit your request. Please try again.', 'error')
     }
   }
 
@@ -115,7 +140,9 @@ function StudentDashboard({ user, onLogout }) {
       onCloseNotifications={() => setShowNotifications(false)}
       heading={heading}
       description={description}
+      eyebrow={department || activeSection === 'my-requests' ? null : 'Student Dashboard'}
       requests={ownRequests}
+      overlays={<ToastContainer toasts={toasts} onClose={dismissToast} />}
     >
       {activeSection === 'dashboard' && (
         <DashboardOverview requests={ownRequests} onNavigate={handleNavigate} />

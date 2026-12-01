@@ -92,7 +92,7 @@ function RequestDetails({ request, onBack, onOpenUpdateModal }) {
               <h4 className="font-extrabold text-[#073b23]">OSAS Remarks</h4>
               {request.remarksTimestamp && <span className="text-[11px] text-[#6e7368]">{request.remarksTimestamp}</span>}
             </div>
-            <p className="mt-1.5 text-[13px] text-[#1f2d24]">{request.remarks || 'No OSAS remarks recorded yet.'}</p>
+            <p className="mt-1.5 text-[13px] text-[#1f2d24]">{request.remarks || 'No remarks provided yet.'}</p>
           </div>
           <button type="button" onClick={() => onOpenUpdateModal(request)} className="text-[12px] font-bold text-[#073b23] hover:underline">Edit Remarks</button>
         </div>

@@ -11,12 +11,32 @@ function RequestDetails({ request, onBack }) {
     ['Semester', request.semester],
   ]
 
-  const activeStep = {
-    Pending: 0,
-    Processing: 1,
-    Completed: 3,
-    Rejected: 0,
-  }[request.status] ?? 0
+  const department = request.department || ''
+  const baseSteps =
+    department === 'OSAS' || department === 'osas' || department === 'Student Affairs (OSAS)'
+      ? ['Pending', 'Processing', 'Completed', 'Rejected']
+      : ['Pending', 'Processing', 'Completed']
+  const progressSteps =
+    request.status === 'Rejected' && !baseSteps.includes('Rejected')
+      ? [...baseSteps, 'Rejected']
+      : baseSteps
+  const isRejected = request.status === 'Rejected'
+  const isCompleted = request.status === 'Completed'
+  const isProcessing = request.status === 'Processing'
+  const isPending = request.status === 'Pending'
+
+  const remarksTitle =
+    department === 'osas' || department === 'OSAS' || department === 'Student Affairs (OSAS)'
+      ? 'OSAS Remarks'
+      : department === 'it' || department === 'IT Department' || department === 'IT'
+        ? 'IT Department Remarks'
+        : 'Registrar Remarks'
+  const remarksStaff =
+    remarksTitle === 'OSAS Remarks'
+      ? 'OSAS'
+      : remarksTitle === 'IT Department Remarks'
+        ? 'IT Department'
+        : 'Registrar'
 
   return (
     <div className="space-y-5">
@@ -73,29 +93,58 @@ function RequestDetails({ request, onBack }) {
             Request Progress
           </h3>
           <ol className="space-y-6">
-            {requestSteps.map((step, index) => {
-              const isCurrent = index === activeStep
-              const isDone = index < activeStep
+            {progressSteps.map((step, index) => {
+              const isLast = index === progressSteps.length - 1
+              let isCurrent = false
+              let isDone = false
+              if (step === 'Pending') {
+                isCurrent = isPending
+                isDone = isProcessing || isCompleted || isRejected
+              } else if (step === 'Processing') {
+                isCurrent = isProcessing
+                isDone = isCompleted || isRejected
+              } else if (step === 'Completed') {
+                isCurrent = isCompleted
+                isDone = false
+              } else if (step === 'Rejected') {
+                isCurrent = isRejected
+                isDone = false
+              }
               return (
                 <li className="relative flex items-start gap-4" key={step}>
-                  {index < requestSteps.length - 1 && (
+                  {index < progressSteps.length - 1 && (
                     <span className={`absolute left-[13px] top-7 -bottom-6 w-0.5 ${isDone ? 'bg-[#073B23]' : 'bg-[#E7DFD0]'}`} />
                   )}
                   <span className={`relative z-10 grid size-7 shrink-0 place-items-center rounded-full text-white ${
-                    isDone ? 'bg-[#073B23]' : isCurrent ? 'bg-[#0A4B2D]' : 'bg-[#FBF9F5] text-[#8A7344]'
+                    step === 'Rejected' && isCurrent
+                      ? 'bg-[#991B1B]'
+                      : isDone
+                        ? 'bg-[#073B23]'
+                        : isCurrent
+                          ? 'bg-[#0A4B2D]'
+                          : 'bg-[#FBF9F5] text-[#8A7344]'
                   }`}>
-                    {isDone ? <CheckIcon className="size-3.5 stroke-[3]" /> : <ClockIcon className="size-3.5" />}
+                    {step === 'Rejected' && isCurrent ? (
+                      <svg viewBox="0 0 20 20" fill="currentColor" className="size-3.5" aria-hidden="true">
+                        <path d="M6.28 5.22a.75.75 0 00-1.06 1.06L8.94 10l-3.72 3.72a.75.75 0 101.06 1.06L10 11.06l3.72 3.72a.75.75 0 101.06-1.06L11.06 10l3.72-3.72a.75.75 0 00-1.06-1.06L10 8.94 6.28 5.22z" />
+                      </svg>
+                    ) : isDone || (isCurrent && step === 'Completed') ? (
+                      <CheckIcon className="size-3.5 stroke-[3]" />
+                    ) : (
+                      <ClockIcon className="size-3.5" />
+                    )}
                   </span>
                   <div className="pt-0.5">
-                    <p className={`text-[13px] font-bold ${isCurrent || isDone ? 'text-[#073B23]' : 'text-[#8A7344]'}`}>
+                    <p className={`text-[13px] font-bold ${
+                      step === 'Rejected' && isCurrent
+                        ? 'text-[#991B1B]'
+                        : isCurrent || isDone
+                          ? 'text-[#073B23]'
+                          : 'text-[#8A7344]'
+                    }`}>
                       {step}
                     </p>
-                    {isCurrent && (
-                      <p className="mt-1 flex items-center gap-1.5 text-[11px] font-semibold text-[#8A7344]">
-                        <span className={`${statusDotClass} ${statusDotClasses[statusClass(request.status)]}`} />
-                        Current status: {request.status}
-                      </p>
-                    )}
+
                   </div>
                 </li>
               )
@@ -104,15 +153,15 @@ function RequestDetails({ request, onBack }) {
         </section>
       </div>
 
-      <section className="rounded-xl border border-[#CDE5D2] bg-[#EDF5EE] p-5 shadow-xs" aria-labelledby="registrar-remarks-title">
+      <section className="rounded-xl border border-[#CDE5D2] bg-[#EDF5EE] p-5 shadow-xs" aria-labelledby="department-remarks-title">
         <div className="flex items-start gap-3">
           <span className="grid size-9 shrink-0 place-items-center rounded-lg bg-[#073B23] text-[#8A7344] [&>svg]:size-4">
             <ChatIcon />
           </span>
           <div className="min-w-0 flex-1">
             <div className="flex flex-wrap items-center gap-2">
-              <h3 id="registrar-remarks-title" className="font-display text-[15px] font-extrabold tracking-tight text-[#073B23]">
-                Registrar Remarks
+              <h3 id="department-remarks-title" className="font-display text-[15px] font-extrabold tracking-tight text-[#073B23]">
+                {remarksTitle}
               </h3>
               {request.remarksTimestamp && (
                 <span className="text-[11px] font-semibold text-[#8A7344]">{request.remarksTimestamp}</span>
@@ -122,7 +171,7 @@ function RequestDetails({ request, onBack }) {
               {request.remarks || 'No remarks provided yet.'}
             </p>
             <p className="mt-2 text-[12px] text-[#8A7344]">
-              This section is read-only. Only authorized Registrar staff can add or edit remarks.
+              This section is read-only. Only authorized {remarksStaff} staff can add or edit remarks.
             </p>
           </div>
         </div>

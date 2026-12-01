@@ -1,5 +1,6 @@
 import { useEffect, useMemo, useState } from 'react'
 import { updateStatus, useDeptRequests } from '../../data/requestsApi.js'
+import { useToast, ToastContainer } from '../../components/Toast.jsx'
 import RegistrarLayout from './components/RegistrarLayout.jsx'
 import DashboardOverview from './pages/DashboardOverview.jsx'
 import RequestDetails from './pages/RequestDetails.jsx'
@@ -26,16 +27,7 @@ function RegistrarDashboard({ user, initialView = 'dashboard', onLogout }) {
   // Tech stack & workflow modal state
   const [isTechStackModalOpen, setIsTechStackModalOpen] = useState(false)
 
-  // Toast notification state
-  const [toastMessage, setToastMessage] = useState(null)
-
-  // Clear toast after 4 seconds
-  useEffect(() => {
-    if (toastMessage) {
-      const timer = setTimeout(() => setToastMessage(null), 4000)
-      return () => clearTimeout(timer)
-    }
-  }, [toastMessage])
+  const { toasts, showToast, dismissToast } = useToast()
 
   // Handle ESC key to close modals or go back
   useEffect(() => {
@@ -69,9 +61,7 @@ function RegistrarDashboard({ user, initialView = 'dashboard', onLogout }) {
     return null
   }, [activeNav])
 
-  const showToast = (message) => {
-    setToastMessage(message)
-  }
+  // showToast is provided by useToast
 
   // Handle opening request details
   const handleOpenRequest = (req) => {
@@ -97,9 +87,9 @@ function RegistrarDashboard({ user, initialView = 'dashboard', onLogout }) {
       if (selectedRequest && selectedRequest.ref === ref) setSelectedRequest(updated)
       setIsUpdateModalOpen(false)
       setUpdatingRequest(null)
-      showToast(`Request ${ref} status updated to "${newStatus}" and remarks saved.`)
+      showToast(`Request ${ref} updated to ${newStatus}.`, 'success')
     } catch (err) {
-      showToast(`Not saved: ${err.message}`)
+      showToast(`Failed to update request: ${err.message}`, 'error')
     }
   }
 
@@ -144,29 +134,7 @@ function RegistrarDashboard({ user, initialView = 'dashboard', onLogout }) {
             />
           )}
 
-          {/* Toast Notification Banner */}
-          {toastMessage && (
-            <div
-              className="fixed right-6 bottom-6 z-50 flex w-[min(560px,calc(100vw-3rem))] min-h-[52px] items-center gap-4 rounded-xl border border-[#E7DFD0] bg-[#073B23] px-5 py-3 text-left text-[13px] font-semibold text-white shadow-xl"
-              role="status"
-            >
-              <span
-                className="grid size-6 shrink-0 place-items-center rounded-full bg-[#16843F] text-[15px] leading-none text-white"
-                aria-hidden="true"
-              >
-                &check;
-              </span>
-              <span className="min-w-0 flex-1 break-words leading-snug">{toastMessage}</span>
-              <button
-                type="button"
-                onClick={() => setToastMessage(null)}
-                aria-label="Dismiss notification"
-                className="ml-auto grid size-6 shrink-0 place-items-center rounded text-[18px] leading-none text-white/70 hover:text-white"
-              >
-                &times;
-              </button>
-            </div>
-          )}
+          <ToastContainer toasts={toasts} onClose={dismissToast} />
         </>
       }
     >
