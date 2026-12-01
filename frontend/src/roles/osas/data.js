@@ -17,9 +17,8 @@ export const navigationItems = [
 
 export const requestTypes = [
   'All Types',
-  'Student ID Replacement',
-  'Certificate of Student Status',
-  'Organization Clearance',
+  'Report Lost Student ID',
+  'Request for Student ID Replacement',
 ]
 
 export const statusOptions = ['Pending', 'Processing', 'Completed', 'Rejected']
