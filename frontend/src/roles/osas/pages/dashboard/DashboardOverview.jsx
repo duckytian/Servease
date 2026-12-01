@@ -81,7 +81,7 @@ function DashboardOverview({ requests, statusCounts, onOpenRequest, onNavigate }
                     </span>
                   </td>
                   <td className="px-3.5 py-3 text-right">
-                    <button type="button" onClick={(event) => { event.stopPropagation(); onOpenRequest(latestRequest) }} className="font-bold text-[#073b23] hover:underline">[View]</button>
+                    <button type="button" onClick={(event) => { event.stopPropagation(); onOpenRequest(latestRequest) }} className="font-bold text-[#073b23] hover:underline">View</button>
                   </td>
                 </tr>
               ) : (

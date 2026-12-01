@@ -164,7 +164,7 @@ function DashboardOverview({
                         }}
                         className="rounded px-2.5 py-1 text-[11px] font-bold text-[#073B23] transition-colors hover:bg-[#F4F2ED] hover:underline"
                       >
-                        [View]
+                        View
                       </button>
                     </td>
                   </tr>

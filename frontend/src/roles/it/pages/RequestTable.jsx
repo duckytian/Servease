@@ -87,7 +87,7 @@ function RequestTable({ requests, activeFilterStatus = null, onOpenRequest, onSh
                   <td className="px-3.5 py-3.5">{request.shortType || request.type}</td>
                   <td className="px-3.5 py-3.5 text-[#7a7a6d]">{request.date}</td>
                   <td className="px-3.5 py-3.5 text-center"><span className={`rounded-full px-2.5 py-0.5 text-[10px] font-extrabold uppercase ${statusBadgeClasses[statusKey]}`}>{request.status}</span></td>
-                  <td className="px-3.5 py-3.5 text-right"><button type="button" onClick={(event) => { event.stopPropagation(); onOpenRequest(request) }} className="font-bold text-[#073b23] hover:underline">[View]</button></td>
+                  <td className="px-3.5 py-3.5 text-right"><button type="button" onClick={(event) => { event.stopPropagation(); onOpenRequest(request) }} className="font-bold text-[#073b23] hover:underline">View</button></td>
                 </tr>
               )
             }) : (

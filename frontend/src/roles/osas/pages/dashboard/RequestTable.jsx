@@ -123,7 +123,7 @@ function RequestTable({ requests, activeFilterStatus = null, onOpenRequest, onSh
                   <span className={`rounded-full px-2.5 py-0.5 text-[10px] font-extrabold uppercase ${statusBadgeClasses[getStatusKey(request.status)]}`}>{request.status}</span>
                 </td>
                 <td className="px-3.5 py-3.5 text-right">
-                  <button type="button" onClick={(event) => { event.stopPropagation(); onOpenRequest(request) }} className="font-bold text-[#073b23] hover:underline">[View]</button>
+                  <button type="button" onClick={(event) => { event.stopPropagation(); onOpenRequest(request) }} className="font-bold text-[#073b23] hover:underline">View</button>
                 </td>
               </tr>
             )) : (
